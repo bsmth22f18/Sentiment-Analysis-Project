@@ -1,0 +1,79 @@
+# import Libraries
+import tweepy
+from textblob import TextBlob
+import pandas as pd
+import numpy as np
+from sklearn.feature_extraction.text import CountVectorizer
+from wordcloud import WordCloud
+import matplotlib.pyplot as plt
+train  = pd.read_csv('/content/socialmedia1.csv')
+print(train)
+
+
+# read and train a csv file
+test = pd.read_csv('/content/socialmedia1.csv')
+train.head(10)
+
+# data pre processing
+import pandas as pd
+from textblob import TextBlob
+
+def get_sentiment(csv_file_path):
+    df = pd.read_csv(csv_file_path)  
+    tweets = df['selected_text'].tolist() 
+
+    results = []
+    for tweet in tweets:
+        analysis = TextBlob(tweet)
+        sentiment_score = analysis.sentiment.polarity
+        print(sentiment_score)
+        if sentiment_score >= 0.4:
+            results.append('Positive')
+        elif sentiment_score < -0.4:
+            results.append('Negative')
+        else:
+            results.append('Neutral')
+    return results
+
+csv_file_path = '/content/socialmedia1.csv'
+sentiments = get_sentiment(csv_file_path)
+print(sentiments)
+
+
+
+
+# store sentiment scores in dataframe
+df = pd.DataFrame({'Sentiment': sentiments})
+print(df)
+
+#Analyze the sentiment score
+sentiment_counts = df['Sentiment'].value_counts()
+sentiment_percentages = df['Sentiment'].value_counts(normalize=True) * 100
+print(sentiment_percentages)
+
+# Bar graph visualization
+plt.bar(sentiment_counts.index, sentiment_counts.values)
+plt.xlabel('Sentiment')
+plt.ylabel('Count')
+plt.title('Sentiment Analysis')
+plt.show()
+print(plt.show())
+
+# Pie graph visualization
+plt.pie(sentiment_percentages, labels=sentiment_percentages.index, autopct='%1.1f%%')
+plt.title('Sentiment Analysis')
+plt.show()
+print(plt.show())
+
+# wordcloud
+import matplotlib.pyplot as plt
+from wordcloud import WordCloud
+import pandas as pd
+df = pd.read_csv('/content/socialmedia1.csv')
+tweets_text = ' '.join(df['text'])
+wordcloud = WordCloud().generate(tweets_text)
+plt.imshow(wordcloud, interpolation='bilinear')
+plt.axis('off')
+plt.show()
+print(plt.show())
+
